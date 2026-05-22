@@ -1,0 +1,44 @@
+@model IEnumerable<TeaOnlineNew.Models.Product>
+
+@{
+    ViewData["Title"] = "Menu";
+}
+
+<div class="container mt-5">
+
+    <h1 class="text-center fw-bold mb-4 text-warning">
+        🧋 Tea Menu
+    </h1>
+
+    <div class="row">
+
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+
+                <div class="card shadow-lg border-0 rounded-4 h-100">
+
+                    <div class="card-body text-center">
+
+                        <h3 class="fw-bold text-dark">
+                            @item.ProductName
+                        </h3>
+
+                        <p class="text-muted">
+                            @item.Description
+                        </p>
+
+                        <h4 class="text-success fw-bold">
+                            ฿ @item.Price
+                        </h4>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

@@ -1,0 +1,209 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TeaOnline</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TeaOnlineNew.styles.css" asp-append-version="true" />
+
+    <style>
+            body {
+                font-family: 'Poppins', sans-serif;
+                background-color: #fffaf5;
+            }
+
+            /* NAVBAR */
+            .navbar-custom {
+                background: linear-gradient(90deg, #5c3d2e, #8b5e3c);
+                padding: 14px 0;
+            }
+
+            .navbar-brand {
+                font-size: 30px;
+                font-weight: 700;
+                color: #ffd166 !important;
+                letter-spacing: 1px;
+            }
+
+            .navbar-brand span {
+                color: white;
+            }
+
+            .nav-link {
+                color: white !important;
+                font-weight: 500;
+                margin: 0 10px;
+                transition: 0.3s;
+                position: relative;
+            }
+
+            .nav-link:hover {
+                color: #ffd166 !important;
+                transform: translateY(-2px);
+            }
+
+            .nav-link::after {
+                content: "";
+                position: absolute;
+                width: 0%;
+                height: 2px;
+                left: 0;
+                bottom: -3px;
+                background-color: #ffd166;
+                transition: 0.3s;
+            }
+
+            .nav-link:hover::after {
+                width: 100%;
+            }
+
+            /* LOGIN BUTTON */
+            .login-btn {
+                background-color: #ffd166;
+                color: #5c3d2e !important;
+                border-radius: 30px;
+                padding: 10px 22px;
+                font-weight: 600;
+                transition: 0.3s;
+                border: none;
+            }
+
+            .login-btn:hover {
+                background-color: white;
+                transform: scale(1.05);
+            }
+
+            /* CONTENT */
+            .main-container {
+                min-height: 80vh;
+                padding-top: 30px;
+            }
+
+            /* FOOTER */
+            footer {
+                background-color: #5c3d2e;
+                color: white !important;
+                padding: 18px 0;
+                text-align: center;
+                margin-top: 40px;
+            }
+
+            footer a {
+                color: #ffd166 !important;
+                text-decoration: none;
+            }
+
+            footer a:hover {
+                text-decoration: underline;
+            }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-custom shadow">
+
+            <div class="container">
+
+                <!-- LOGO -->
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    🧋 <span>TeaOnline</span>
+                </a>
+
+                <!-- MOBILE BUTTON -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- MENU -->
+                <div class="collapse navbar-collapse" id="navbarMain">
+
+                    <ul class="navbar-nav mx-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-white fw-semibold" asp-controller="Home" asp-action="Menu">
+
+                                Menu
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="TeaOnline" asp-action="Orders">
+                                Orders
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="TeaOnline" asp-action="Promotion">
+                                Promotion
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="TeaOnline" asp-action="Contact">
+                                Contact
+                            </a>
+                        </li>
+
+                    </ul>
+
+                    <!-- LOGIN -->
+                    <a class="btn login-btn" asp-controller="TeaOnline" asp-action="Login">
+
+                        Login
+                    </a>
+
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN -->
+    <div class="container main-container">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            © 2026 TeaOnline |
+            <a asp-controller="Home" asp-action="Privacy">
+                Privacy Policy
+            </a>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>
